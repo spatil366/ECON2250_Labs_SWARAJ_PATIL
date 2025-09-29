@@ -396,6 +396,15 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 1
+# library
+library(ggplot2)
+ 
+# The iris dataset is provided natively by R
+#head(iris)
+ 
+# basic scatterplot
+ggplot(cpsemployed, aes(x=age, y=earnwk)) + 
+    geom_point()
 
 ```
 
@@ -403,7 +412,8 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 2
-
+ggplot(cpsemployed, aes(x=age, y=earnwk) ) +
+  stat_density_2d(aes(fill = ..level..), geom = "polygon", colour="red")
 ```
 
 # Wrapping up
@@ -439,7 +449,7 @@ To submit your assignment:
 # Grading
 
 | Component                                                          | Points |
-|:-------------------------------------------------------------------|:-------|
+|:---------------------------------------------------------|:-------------|
 | Exercise 1                                                         | 5      |
 | Exercise 2                                                         | 5      |
 | Exercise 3                                                         | 80     |
